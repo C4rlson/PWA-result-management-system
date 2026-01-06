@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Teacher Marks PWA</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h2>Teacher Mark Entry</h2>
+
+    <label>Class</label>
+    <select id="classSelect"></select>
+
+    <label>Student</label>
+    <select id="studentSelect"></select>
+
+    <label>Marks</label>
+    <input type="number" id="mark">
+
+    <button onclick="saveMark()">Save</button>
+
+    <h3>Saved Records</h3>
+    <ul id="list"></ul>
+
+    <script src="db.js"></script>
+    <script src="sync.js"></script>
+    <script src="app.js"></script>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js');
+        }
+    </script>
+
+</body>
+
+</html>
